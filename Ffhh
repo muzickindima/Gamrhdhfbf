@@ -1,0 +1,2480 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вебкам-менеджер 2: Эволюция бизнеса</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #e6e6e6;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: rgba(22, 33, 62, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(233, 69, 96, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .age-verification {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .age-box {
+            background: linear-gradient(145deg, #1a1a2e, #0f3460);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            border: 2px solid #e94560;
+            box-shadow: 0 0 25px rgba(233, 69, 96, 0.5);
+        }
+        
+        .age-box h2 {
+            color: #e94560;
+            margin-bottom: 20px;
+            font-size: 2.2rem;
+            text-shadow: 0 0 10px rgba(233, 69, 96, 0.7);
+        }
+        
+        .age-box p {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            line-height: 1.5;
+        }
+        
+        .age-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .age-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .age-yes {
+            background: linear-gradient(145deg, #4CAF50, #2E7D32);
+            color: white;
+        }
+        
+        .age-no {
+            background: linear-gradient(145deg, #e94560, #b91d43);
+            color: white;
+        }
+        
+        .age-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .disclaimer {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: rgba(44, 44, 84, 0.7);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            border-left: 4px solid #e94560;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #0f3460;
+            position: relative;
+        }
+        
+        .header-gradient {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(233, 69, 96, 0.2), transparent);
+            z-index: -1;
+        }
+        
+        h1 {
+            color: #e94560;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(233, 69, 96, 0.6);
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            color: #a5b1c2;
+            margin-bottom: 15px;
+        }
+        
+        .header-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .header-btn {
+            padding: 10px 20px;
+            background: linear-gradient(145deg, #0f3460, #1a1a2e);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header-btn:hover {
+            background: linear-gradient(145deg, #e94560, #b91d43);
+            transform: translateY(-3px);
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            background: linear-gradient(145deg, #0f3460, #1a1a2e);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            background-color: rgba(26, 26, 46, 0.5);
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-5px);
+            background-color: rgba(233, 69, 96, 0.2);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #a5b1c2;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            color: #e94560;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(233, 69, 96, 0.5);
+        }
+        
+        .minigame-section {
+            background: linear-gradient(145deg, #0f3460, #1a1a2e);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(233, 69, 96, 0.3);
+        }
+        
+        .minigame-container {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: rgba(26, 26, 46, 0.5);
+            border-radius: 12px;
+        }
+        
+        .minigame-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .minigame-btn {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            background: linear-gradient(145deg, #4CAF50, #2E7D32);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 15px 0;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .minigame-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .minigame-btn:active {
+            transform: translateY(2px);
+        }
+        
+        .minigame-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .minigame-btn:hover::before {
+            left: 100%;
+        }
+        
+        .minigame-progress {
+            height: 25px;
+            background-color: #1a1a2e;
+            border-radius: 15px;
+            margin: 15px 0;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .minigame-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #e94560, #ff7c7c);
+            width: 0%;
+            transition: width 0.3s;
+            border-radius: 15px;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            background: linear-gradient(145deg, #0f3460, #1a1a2e);
+            border-radius: 12px;
+            overflow: hidden;
+            flex-wrap: wrap;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .tab {
+            padding: 18px;
+            flex: 1;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-width: 130px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tab.active {
+            background: linear-gradient(145deg, #e94560, #b91d43);
+            font-weight: bold;
+        }
+        
+        .tab:hover:not(.active) {
+            background-color: rgba(233, 69, 96, 0.2);
+        }
+        
+        .tab::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #e94560;
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        
+        .tab:hover::after {
+            transform: scaleX(1);
+        }
+        
+        .content {
+            display: none;
+            padding: 25px;
+            background: linear-gradient(145deg, #1a1a2e, #0f3460);
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(233, 69, 96, 0.2);
+        }
+        
+        .content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(233, 69, 96, 0.3);
+        }
+        
+        .girls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .girl-card {
+            background: linear-gradient(145deg, #0f3460, #1a1a2e);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(233, 69, 96, 0.2);
+        }
+        
+        .girl-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            border-color: rgba(233, 69, 96, 0.5);
+        }
+        
+        .girl-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(233, 69, 96, 0.1) 0%, transparent 70%);
+            transform: rotate(45deg);
+            transition: 0.5s;
+            opacity: 0;
+        }
+        
+        .girl-card:hover::before {
+            opacity: 1;
+        }
+        
+        .girl-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            background: linear-gradient(145deg, #1a1a2e, #0f3460);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 2px solid #e94560;
+        }
+        
+        .girl-name {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #e94560;
+            font-size: 1.3rem;
+        }
+        
+        .girl-story {
+            font-size: 0.85rem;
+            color: #a5b1c2;
+            margin-bottom: 15px;
+            font-style: italic;
+            line-height: 1.4;
+        }
+        
+        .girl-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .girl-stat {
+            background-color: rgba(26, 26, 46, 0.5);
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .girl-mood {
+            height: 12px;
+            background-color: #1a1a2e;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .mood-level {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #2E7D32);
+            width: 80%;
+            border-radius: 10px;
+        }
+        
+        .upgrade-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(145deg, #0f3460, #1a1a2e);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(233, 69, 96, 0.2);
+        }
+        
+        .upgrade-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+            border-color: rgba(233, 69, 96, 0.5);
+        }
+        
+        .upgrade-info {
+            flex: 2;
+        }
+        
+        .upgrade-name {
+            font-weight: bold;
+            color: #e94560;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .upgrade-price {
+            flex: 1;
+            text-align: right;
+            color: #e94560;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            background: linear-gradient(145deg, #e94560, #b91d43);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+        }
+        
+        .btn:disabled {
+            background: linear-gradient(145deg, #555, #333);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .shop-item {
+            background: linear-gradient(145deg, #0f3460, #1a1a2e);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(233, 69, 96, 0.2);
+        }
+        
+        .shop-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+            border-color: rgba(233, 69, 96, 0.5);
+        }
+        
+        .shop-item-name {
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #e94560;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .shop-item-image {
+            width: 100%;
+            height: 150px;
+            background-color: #1a1a2e;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #e94560;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .room-upgrades {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .room-upgrade {
+            background: linear-gradient(145deg, #0f3460, #1a1a2e);
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(233, 69, 96, 0.2);
+        }
+        
+        .room-upgrade:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+            border-color: rgba(233, 69, 96, 0.5);
+        }
+        
+        .room-upgrade-name {
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #e94560;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .room-upgrade-level {
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .room-upgrade-image {
+            width: 100%;
+            height: 180px;
+            background-color: #1a1a2e;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #e94560;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .viewers-chat {
+            background: linear-gradient(145deg, #0f3460, #1a1a2e);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 25px;
+            max-height: 400px;
+            overflow-y: auto;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(233, 69, 96, 0.2);
+        }
+        
+        .chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(233, 69, 96, 0.3);
+        }
+        
+        .online-count {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        
+        .chat-messages {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .chat-message {
+            padding: 12px 15px;
+            background-color: rgba(26, 26, 46, 0.5);
+            border-radius: 10px;
+            animation: messageAppear 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @keyframes messageAppear {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .chat-message::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: #e94560;
+        }
+        
+        .chat-message.donation {
+            background: linear-gradient(90deg, rgba(255, 215, 0, 0.15), transparent);
+            border-left: 3px solid gold;
+        }
+        
+        .chat-message.donation::before {
+            background: gold;
+        }
+        
+        .chat-sender {
+            font-weight: bold;
+            color: #e94560;
+            margin-right: 8px;
+        }
+        
+        .chat-sender.vip {
+            color: gold;
+        }
+        
+        .chat-text {
+            word-break: break-word;
+        }
+        
+        .chat-timestamp {
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 5px;
+            display: block;
+        }
+        
+        .donation-notification {
+            position: absolute;
+            background: linear-gradient(145deg, gold, #ffd700);
+            color: #000;
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-weight: bold;
+            animation: donationFloat 3s forwards;
+            z-index: 10;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        @keyframes donationFloat {
+            0% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 20px;
+            background: linear-gradient(145deg, #0f3460, #1a1a2e);
+            border-left: 5px solid #e94560;
+            border-radius: 10px;
+            transform: translateX(100%);
+            transition: transform 0.5s;
+            z-index: 100;
+            max-width: 350px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification-icon {
+            font-size: 1.5rem;
+            color: #e94560;
+        }
+        
+        .event {
+            padding: 25px;
+            background: linear-gradient(145deg, #0f3460, #1a1a2e);
+            border-radius: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(233, 69, 96, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .event::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(233, 69, 96, 0.1) 0%, transparent 70%);
+        }
+        
+        .event-title {
+            color: #e94560;
+            margin-bottom: 15px;
+            font-weight: bold;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .income-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .income-type {
+            background: linear-gradient(145deg, #0f3460, #1a1a2e);
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(233, 69, 96, 0.2);
+        }
+        
+        .income-type:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+            border-color: rgba(233, 69, 96, 0.5);
+        }
+        
+        .income-type-name {
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #e94560;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .income-type-image {
+            width: 100%;
+            height: 150px;
+            background-color: #1a1a2e;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #e94560;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .tutorial {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .tutorial-content {
+            background: linear-gradient(145deg, #1a1a2e, #0f3460);
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 700px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 0 30px rgba(233, 69, 96, 0.5);
+            border: 2px solid #e94560;
+            position: relative;
+        }
+        
+        .tutorial-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: #e94560;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .tutorial-close:hover {
+            transform: rotate(90deg);
+        }
+        
+        .tutorial-content h2 {
+            color: #e94560;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 2rem;
+            text-shadow: 0 0 10px rgba(233, 69, 96, 0.5);
+        }
+        
+        .tutorial-step {
+            margin-bottom: 25px;
+            padding: 20px;
+            background-color: rgba(26, 26, 46, 0.5);
+            border-radius: 10px;
+            border-left: 4px solid #e94560;
+        }
+        
+        .tutorial-step h3 {
+            color: #e94560;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .tutorial-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .header-buttons {
+                flex-direction: column;
+            }
+            
+            .girls-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .room-upgrades {
+                grid-template-columns: 1fr;
+            }
+            
+            .income-types {
+                grid-template-columns: 1fr;
+            }
+            
+            .shop-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .warning-message {
+            background: linear-gradient(145deg, #e94560, #b91d43);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .click-animation {
+            position: absolute;
+            pointer-events: none;
+            color: #4CAF50;
+            font-weight: bold;
+            animation: floatUp 1s forwards;
+            text-shadow: 0 0 10px rgba(76, 175, 80, 0.7);
+        }
+        
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+        }
+        
+        .achievement-notification {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            padding: 20px;
+            background: linear-gradient(145deg, #0f3460, #1a1a2e);
+            border-left: 5px solid gold;
+            border-radius: 10px;
+            transform: translateX(-100%);
+            transition: transform 0.5s;
+            z-index: 100;
+            max-width: 350px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .achievement-notification.show {
+            transform: translateX(0);
+        }
+        
+        .achievement-icon {
+            font-size: 1.5rem;
+            color: gold;
+        }
+        
+        .platforms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .platform-item {
+            background: linear-gradient(145deg, #0f3460, #1a1a2e);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(233, 69, 96, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .platform-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+            border-color: rgba(233, 69, 96, 0.5);
+        }
+        
+        .platform-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #e94560, #ff7c7c);
+        }
+        
+        .platform-image {
+            width: 100%;
+            height: 120px;
+            background-color: #1a1a2e;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #e94560;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .platform-name {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #e94560;
+            font-size: 1.2rem;
+        }
+        
+        .platform-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .platform-stat {
+            background-color: rgba(26, 26, 46, 0.5);
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .competition-section {
+            background: linear-gradient(145deg, #0f3460, #1a1a2e);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(233, 69, 96, 0.3);
+        }
+        
+        .competition-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(233, 69, 96, 0.3);
+        }
+        
+        .competition-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .competition-item {
+            background-color: rgba(26, 26, 46, 0.5);
+            padding: 20px;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+        
+        .competition-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .competition-name {
+            font-weight: bold;
+            color: #e94560;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .competition-progress {
+            height: 15px;
+            background-color: #1a1a2e;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .competition-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #e94560, #ff7c7c);
+            border-radius: 10px;
+        }
+        
+        .legal-section {
+            background: linear-gradient(145deg, #0f3460, #1a1a2e);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(233, 69, 96, 0.3);
+        }
+        
+        .legal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(233, 69, 96, 0.3);
+        }
+        
+        .legal-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .legal-item {
+            background-color: rgba(26, 26, 46, 0.5);
+            padding: 20px;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+        
+        .legal-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .legal-name {
+            font-weight: bold;
+            color: #e94560;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .legal-status {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(233, 69, 96, 0.3);
+        }
+        
+        .vr-section {
+            background: linear-gradient(145deg, #0f3460, #1a1a2e);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(233, 69, 96, 0.3);
+            text-align: center;
+        }
+        
+        .vr-header {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(233, 69, 96, 0.3);
+        }
+        
+        .vr-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            align-items: center;
+        }
+        
+        .vr-image {
+            background-color: #1a1a2e;
+            border-radius: 15px;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #e94560;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .vr-info {
+            text-align: left;
+        }
+        
+        .vr-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .vr-stat {
+            background-color: rgba(26, 26, 46, 0.5);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .vr-stat-value {
+            font-size: 1.5rem;
+            color: #e94560;
+            font-weight: bold;
+        }
+        
+        /* Анимации */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes glow {
+            0% { box-shadow: 0 0 5px rgba(233, 69, 96, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(233, 69, 96, 0.8); }
+            100% { box-shadow: 0 0 5px rgba(233, 69, 96, 0.5); }
+        }
+        
+        .glow {
+            animation: glow 2s infinite;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 1024px) {
+            .vr-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .girl-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .platform-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .vr-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="age-verification" id="ageVerification">
+        <div class="age-box">
+            <h2><i class="fas fa-exclamation-triangle"></i> Внимание: контент для взрослых</h2>
+            <p>Эта игра содержит контент сексуального характера и предназначена только для лиц старше 18 лет.</p>
+            <p>Вам уже исполнилось 18 лет?</p>
+            <div class="disclaimer">
+                <i class="fas fa-balance-scale"></i> Нажимая "Да", вы подтверждаете, что вам есть 18 лет и вы не будете иметь претензий к разработчикам, включая претензии относительно возможного воздействия на психическое здоровье.
+            </div>
+            <div class="age-buttons">
+                <button class="age-btn age-yes" id="ageYes"><i class="fas fa-check"></i> Да, мне есть 18</button>
+                <button class="age-btn age-no" id="ageNo"><i class="fas fa-times"></i> Нет, мне нет 18</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="tutorial" id="tutorial">
+        <div class="tutorial-content">
+            <button class="tutorial-close" id="tutorialClose"><i class="fas fa-times"></i></button>
+            <h2><i class="fas fa-graduation-cap"></i> Обучение: Как достичь величия</h2>
+            <div class="tutorial-step">
+                <h3><i class="fas fa-1"></i> Начало игры</h3>
+                <p>Вы начинаете с $200. Используйте их чтобы нанять первых моделей и начать зарабатывать. Не забывайте про активный заработок через мини-игру!</p>
+            </div>
+            <div class="tutorial-step">
+                <h3><i class="fas fa-2"></i> Развитие бизнеса</h3>
+                <p>Нанятые модели приносят постоянный доход каждую минуту. Чем больше моделей и чем они лучше прокачаны - тем выше доход. Улучшайте комнаты и оборудование.</p>
+            </div>
+            <div class="tutorial-step">
+                <h3><i class="fas fa-3"></i> Расширение возможностей</h3>
+                <p>Открывайте новые источники дохода: приватные шоу, продажа контента, партнерские программы. Выходите на международные платформы для увеличения дохода.</p>
+            </div>
+            <div class="tutorial-step">
+                <h3><i class="fas fa-4"></i> Конкуренция и инновации</h3>
+                <p>Следите за конкурентами, внедряйте новые технологии like VR-трансляции. Участвуйте в рейтингах и получайте награды за достижения.</p>
+            </div>
+            <div class="tutorial-step">
+                <h3><i class="fas fa-5"></i> Юридические аспекты</h3>
+                <p>Следите за юридическими вопросами: заключайте контракты, уплачивайте налоги, соблюдайте regulations. Это поможет избежать проблем с законом.</p>
+            </div>
+            <div class="tutorial-step">
+                <h3><i class="fas fa-6"></i> Достижение величия</h3>
+                <p>Балансируйте между активным и пассивным заработком. Создайте самую успешную вебкам-студию в мире! Не забывайте поддерживать настроение моделей и следить за трендами.</p>
+            </div>
+            <div class="tutorial-nav">
+                <button class="btn" id="tutorialPrev"><i class="fas fa-arrow-left"></i> Назад</button>
+                <button class="btn" id="tutorialNext">Вперед <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container" id="gameContainer" style="display: none;">
+        <header>
+            <div class="header-gradient"></div>
+            <h1><i class="fas fa-camera"></i> Вебкам-менеджер 2</h1>
+            <div class="subtitle">Эволюция бизнеса: от маленькой студии до международной империи</div>
+            <div class="header-buttons">
+                <button class="header-btn" id="tutorialBtn"><i class="fas fa-graduation-cap"></i> Обучение</button>
+                <button class="header-btn" id="disclaimerBtn"><i class="fas fa-balance-scale"></i> Юридическая информация</button>
+                <button class="header-btn" id="saveBtn"><i class="fas fa-save"></i> Сохранить игру</button>
+                <button class="header-btn" id="settingsBtn"><i class="fas fa-cog"></i> Настройки</button>
+            </div>
+        </header>
+        
+        <div class="warning-message">
+            <i class="fas fa-exclamation-circle"></i> ВНИМАНИЕ: Это вымышленная игра. Реальная эксплуатация людей незаконна и аморальна.
+        </div>
+        
+        <div class="minigame-section">
+            <h2><i class="fas fa-gamepad"></i> Активный заработок: Привлечение зрителей</h2>
+            <p>Удерживайте кнопку, чтобы привлечь зрителей и заработать деньги. Чем дольше удерживаете, тем больше заработаете!</p>
+            <div class="minigame-container">
+                <div class="minigame-header">
+                    <span>Прогресс: <span id="minigamePercent">0%</span></span>
+                    <span>Заработано: $<span id="minigameEarned">0</span></span>
+                </div>
+                <div class="minigame-progress">
+                    <div class="minigame-progress-bar" id="minigameProgress"></div>
+                </div>
+                <button class="minigame-btn" id="minigameBtn"><i class="fas fa-users"></i> Привлечь зрителей!</button>
+                <p>Текущий бонус: <span id="minigameBonus">x1.0</span></p>
+            </div>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-label"><i class="fas fa-dollar-sign"></i> Деньги</div>
+                <div class="stat-value" id="money">$200</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label"><i class="fas fa-user-friends"></i> Моделей</div>
+                <div class="stat-value" id="girls-count">0</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label"><i class="fas fa-chart-line"></i> Доход/мин</div>
+                <div class="stat-value" id="income">$0</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label"><i class="fas fa-star"></i> Репутация</div>
+                <div class="stat-value" id="reputation">0%</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label"><i class="fas fa-eye"></i> Зрители онлайн</div>
+                <div class="stat-value" id="viewers">0</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label"><i class="fas fa-trophy"></i> Уровень агентства</div>
+                <div class="stat-value" id="agency-level">1</div>
+            </div>
+        </div>
+        
+        <div class="tabs">
+            <div class="tab active" data-tab="models"><i class="fas fa-user-friends"></i> Модели</div>
+            <div class="tab" data-tab="rooms"><i class="fas fa-home"></i> Комнаты</div>
+            <div class="tab" data-tab="income"><i class="fas fa-money-bill-wave"></i> Источники дохода</div>
+            <div class="tab" data-tab="platforms"><i class="fas fa-globe"></i> Платформы</div>
+            <div class="tab" data-tab="upgrades"><i class="fas fa-tools"></i> Улучшения</div>
+            <div class="tab" data-tab="shop"><i class="fas fa-shopping-cart"></i> Магазин</div>
+            <div class="tab" data-tab="chat"><i class="fas fa-comments"></i> Чат зрителей</div>
+            <div class="tab" data-tab="competition"><i class="fas fa-trophy"></i> Конкуренция</div>
+            <div class="tab" data-tab="legal"><i class="fas fa-balance-scale"></i> Юридические вопросы</div>
+            <div class="tab" data-tab="vr"><i class="fas fa-vr-cardboard"></i> VR-технологии</div>
+        </div>
+        
+        <div class="content active" id="models-content">
+            <div class="content-header">
+                <h2><i class="fas fa-user-friends"></i> Ваши модели</h2>
+                <button class="btn" id="hire-girl-btn"><i class="fas fa-plus"></i> Нанять модель ($200)</button>
+            </div>
+            <p>Управляйте своими моделями, улучшайте их навыки и следите за их настроением. Счастливые модели работают эффективнее!</p>
+            <div class="girls-grid" id="girls-grid">
+                <!-- Модели будут добавляться здесь через JavaScript -->
+            </div>
+        </div>
+        
+        <div class="content" id="rooms-content">
+            <div class="content-header">
+                <h2><i class="fas fa-home"></i> Улучшение комнат</h2>
+                <span>Уровень студии: <span id="studio-level">1</span></span>
+            </div>
+            <p>Улучшайте комнаты для трансляций, чтобы увеличивать доход и привлекать больше зрителей. Каждый уровень улучшения дает бонус к доходу.</p>
+            <div class="room-upgrades" id="room-upgrades">
+                <!-- Улучшения комнат будут добавляться здесь через JavaScript -->
+            </div>
+        </div>
+        
+        <div class="content" id="income-content">
+            <div class="content-header">
+                <h2><i class="fas fa-money-bill-wave"></i> Источники дохода</h2>
+                <span>Общий доход: $<span id="total-income">0</span>/мин</span>
+            </div>
+            <p>Разблокируйте новые источники дохода для увеличения прибыли. Каждый источник provides уникальные бонусы и возможности.</p>
+            <div class="income-types" id="income-types">
+                <!-- Источники дохода будут добавляться здесь через JavaScript -->
+            </div>
+        </div>
+        
+        <div class="content" id="platforms-content">
+            <div class="content-header">
+                <h2><i class="fas fa-globe"></i> Платформы для вещания</h2>
+                <span>Охват: <span id="platform-reach">0</span> зрителей</span>
+            </div>
+            <p>Расширяйте свое присутствие на различных платформах чтобы привлекать больше зрителей из разных стран и увеличивать доход.</p>
+            <div class="platforms-grid" id="platforms-grid">
+                <!-- Платформы будут добавляться здесь через JavaScript -->
+            </div>
+        </div>
+        
+        <div class="content" id="upgrades-content">
+            <div class="content-header">
+                <h2><i class="fas fa-tools"></i> Улучшения моделей</h2>
+                <span>Активных улучшений: <span id="upgrades-count">0</span></span>
+            </div>
+            <p>Улучшайте своих моделей и оборудование для увеличения дохода. Каждое улучшение дает постоянный бонус к заработку.</p>
+            <div id="upgrades-list">
+                <!-- Улучшения будут добавляться здесь через JavaScript -->
+            </div>
+        </div>
+        
+        <div class="content" id="shop-content">
+            <div class="content-header">
+                <h2><i class="fas fa-shopping-cart"></i> Магазин</h2>
+                <span>Доступно товаров: <span id="shop-items-count">0</span></span>
+            </div>
+            <p>Покупайте оборудование и улучшения для увеличения дохода. Не забывайте про внешний вид студии и комфорт моделей.</p>
+            <div class="shop-grid" id="shop-items">
+                <!-- Товары будут добавляться здесь через JavaScript -->
+            </div>
+        </div>
+        
+        <div class="content" id="chat-content">
+            <div class="chat-header">
+                <h2><i class="fas fa-comments"></i> Чат зрителей</h2>
+                <div class="online-count">
+                    <i class="fas fa-users"></i> Онлайн: <span id="online-count">0</span>
+                </div>
+            </div>
+            <p>Здесь зрители обсуждают ваше агентство и модели. Иногда они делают донаты! Следите за чатом чтобы быть в курсе мнения аудитории.</p>
+            <div class="viewers-chat" id="viewers-chat">
+                <div class="chat-messages" id="chat-messages">
+                    <!-- Сообщения чата будут добавляться здесь через JavaScript -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="content" id="competition-content">
+            <div class="competition-header">
+                <h2><i class="fas fa-trophy"></i> Конкуренция</h2>
+                <span>Рейтинг: <span id="agency-rank">#0</span></span>
+            </div>
+            <p>Следите за своими конкурентами и старайтесь обойти их в рейтинге вебкам-агентств. Высокие позиции привлекают больше зрителей и моделей.</p>
+            <div class="competition-list" id="competition-list">
+                <!-- Конкуренты будут добавляться здесь через JavaScript -->
+            </div>
+        </div>
+        
+        <div class="content" id="legal-content">
+            <div class="legal-header">
+                <h2><i class="fas fa-balance-scale"></i> Юридические вопросы</h2>
+                <span>Риск: <span id="legal-risk">0%</span></span>
+            </div>
+            <p>Следите за юридическими аспектами вашего бизнеса. Правильные контракты и своевременная уплата налогов снизят риски и повысят репутацию.</p>
+            <div class="legal-list" id="legal-list">
+                <!-- Юридические вопросы будут добавляться здесь через JavaScript -->
+            </div>
+        </div>
+        
+        <div class="content" id="vr-content">
+            <div class="vr-header">
+                <h2><i class="fas fa-vr-cardboard"></i> VR-технологии</h2>
+                <span>Уровень технологии: <span id="vr-level">0</span></span>
+            </div>
+            <p>Внедряйте современные VR-технологии для привлечения более требовательной аудитории. Виртуальная реальность - это будущее вебкам-индустрии.</p>
+            <div class="vr-content">
+                <div class="vr-image">
+                    <i class="fas fa-vr-cardboard"></i>
+                </div>
+                <div class="vr-info">
+                    <h3>Преимущества VR-трансляций:</h3>
+                    <ul>
+                        <li>Увеличение дохода на 40%</li>
+                        <li>Привлечение премиальной аудитории</li>
+                        <li>Уникальный опыт для зрителей</li>
+                        <li>Конкурентное преимущество</li>
+                    </ul>
+                    <div class="vr-stats">
+                        <div class="vr-stat">
+                            <div class="vr-stat-value" id="vr-income">+0%</div>
+                            <div>К доходу</div>
+                        </div>
+                        <div class="vr-stat">
+                            <div class="vr-stat-value" id="vr-viewers">0</div>
+                            <div>VR-зрителей</div>
+                        </div>
+                    </div>
+                    <button class="btn" id="vr-upgrade-btn"><i class="fas fa-plus"></i> Улучшить VR-студию ($5000)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification">
+        <div class="notification-icon"><i class="fas fa-info-circle"></i></div>
+        <div id="notification-text"></div>
+    </div>
+    
+    <div class="achievement-notification" id="achievementNotification">
+        <div class="achievement-icon"><i class="fas fa-trophy"></i></div>
+        <div id="achievement-text"></div>
+    </div>
+
+    <script>
+        // Игровые переменные
+        let money = 200;
+        let girls = [];
+        let reputation = 0;
+        let incomePerMinute = 0;
+        let totalViewers = 0;
+        let upgrades = [];
+        let shopItems = [];
+        let roomUpgrades = [];
+        let incomeSources = [];
+        let platforms = [];
+        let competitions = [];
+        let legalItems = [];
+        let ageVerified = false;
+        let minigameActive = false;
+        let minigameProgress = 0;
+        let minigameInterval;
+        let minigameEarned = 0;
+        let minigameBonus = 1;
+        let chatMessages = [];
+        let onlineViewers = 0;
+        let agencyLevel = 1;
+        let agencyRank = 100;
+        let legalRisk = 0;
+        let vrLevel = 0;
+        let vrIncomeBonus = 0;
+        let vrViewers = 0;
+        
+        // Имена и истории моделей
+        let girlNames = ["Анна", "Мария", "София", "Виктория", "Екатерина", "Алина", "Дарья", "Полина", "Ольга", "Ирина", "Яна", "Ксения", "Елена", "Светлана", "Юлия"];
+        let girlStories = [
+            "Бывшая студентка экономического факультета, ищет быстрый заработок.",
+            "Мечтает стать актрисой, работает чтобы оплатить курсы актерского мастерства.",
+            "Путешественница, работает удаленно из разных стран мира.",
+            "Мать-одиночка, содержит ребенка и нуждается в гибком графике.",
+            "Спортсменка, готовится к соревнованиям и совмещает тренировки с работой.",
+            "Художница, финансирует свою творческую деятельность через вебкам.",
+            "Студентка медицинского университета, оплачивает обучение самостоятельно.",
+            "Бывшая модель, перешла в онлайн из-за пандемии.",
+            "Фотограф, использует вебкам для поиска клиентов для фотосессий.",
+            "Программист, работает в IT днем, а вечером ведет трансляции."
+        ];
+        
+        // Имена зрителей
+        let viewerNames = ["Алексей", "Дмитрий", "Сергей", "Андрей", "Максим", "Иван", "Владимир", "Артем", "Никита", "Роман", "Евгений", "Антон", "Игорь", "Олег", "Павел", "Виталий", "Григорий", "Станислав", "Вадим", "Тимур"];
+        
+        // Фразы для чата
+        let chatPhrases = [
+            "Классная трансляция сегодня!",
+            "Какая красивая модель!",
+            "Кто еще смотрит эту красотку?",
+            "Какой у нее инстаграм?",
+            "Ребят, а сколько стоит приват?",
+            "Крутое агентство, модели просто огонь!",
+            "Я бы тоже хотел работать в таком агентстве",
+            "Как стать веб-моделью?",
+            "Кто администратор этого чата?",
+            "Дайте модератора!)",
+            "Ребята, поддержим моделей донатами!",
+            "Какая модель ваша любимая?",
+            "Я уже третий час смотрю, не могу оторваться",
+            "Какой сегодня контент будет?",
+            "Покажите еще что-нибудь интересное",
+            "Когда будет новый конкурс?",
+            "У вас лучшая студия на платформе!",
+            "Как записаться на персональную трансляцию?",
+            "Мне нравится новая обстановка в студии",
+            "Кто дизайнер ваших комнат? Талантливо!"
+        ];
+        
+        // Фразы для донатов
+        let donationPhrases = [
+            "отправил донат",
+            "подарил подарок",
+            "отблагодарил модель",
+            "пожертвовал деньги",
+            "купил приватное шоу",
+            "преподнес роскошный подарок",
+            "отправил виртуальный подарок",
+            "подарил моделью украшение",
+            "оплатил премиум-подписку"
+        ];
+        
+        // DOM элементы
+        const moneyElement = document.getElementById('money');
+        const girlsCountElement = document.getElementById('girls-count');
+        const incomeElement = document.getElementById('income');
+        const reputationElement = document.getElementById('reputation');
+        const viewersElement = document.getElementById('viewers');
+        const agencyLevelElement = document.getElementById('agency-level');
+        const agencyRankElement = document.getElementById('agency-rank');
+        const legalRiskElement = document.getElementById('legal-risk');
+        const vrLevelElement = document.getElementById('vr-level');
+        const vrIncomeElement = document.getElementById('vr-income');
+        const vrViewersElement = document.getElementById('vr-viewers');
+        const girlsGrid = document.getElementById('girls-grid');
+        const hireGirlBtn = document.getElementById('hire-girl-btn');
+        const upgradesList = document.getElementById('upgrades-list');
+        const shopItemsContainer = document.getElementById('shop-items');
+        const roomUpgradesContainer = document.getElementById('room-upgrades');
+        const incomeTypesContainer = document.getElementById('income-types');
+        const platformsGrid = document.getElementById('platforms-grid');
+        const competitionList = document.getElementById('competition-list');
+        const legalList = document.getElementById('legal-list');
+        const minigameBtn = document.getElementById('minigameBtn');
+        const minigameProgressBar = document.getElementById('minigameProgress');
+        const minigamePercent = document.getElementById('minigamePercent');
+        const minigameEarnedElement = document.getElementById('minigameEarned');
+        const minigameBonusElement = document.getElementById('minigameBonus');
+        const chatMessagesContainer = document.getElementById('chat-messages');
+        const onlineCountElement = document.getElementById('online-count');
+        const notification = document.getElementById('notification');
+        const notificationText = document.getElementById('notification-text');
+        const achievementNotification = document.getElementById('achievementNotification');
+        const achievementText = document.getElementById('achievement-text');
+        const ageVerification = document.getElementById('ageVerification');
+        const gameContainer = document.getElementById('gameContainer');
+        const ageYesBtn = document.getElementById('ageYes');
+        const ageNoBtn = document.getElementById('ageNo');
+        const tutorial = document.getElementById('tutorial');
+        const tutorialBtn = document.getElementById('tutorialBtn');
+        const tutorialClose = document.getElementById('tutorialClose');
+        const disclaimerBtn = document.getElementById('disclaimerBtn');
+        const vrUpgradeBtn = document.getElementById('vr-upgrade-btn');
+        
+        // Проверка возраста
+        ageYesBtn.addEventListener('click', () => {
+            ageVerified = true;
+            ageVerification.style.display = 'none';
+            gameContainer.style.display = 'block';
+            showNotification("Добро пожаловать в игру! Вы получили начальный бонус $200. Не забудьте посмотреть обучение.");
+            initGame();
+        });
+        
+        ageNoBtn.addEventListener('click', () => {
+            alert('Вам должно быть 18 лет для доступа к этому контенту.');
+            window.location.href = 'https://www.google.com';
+        });
+        
+        // Кнопка обучения
+        tutorialBtn.addEventListener('click', () => {
+            tutorial.style.display = 'flex';
+        });
+        
+        tutorialClose.addEventListener('click', () => {
+            tutorial.style.display = 'none';
+        });
+        
+        // Юридическая информация
+        disclaimerBtn.addEventListener('click', () => {
+            alert("ЮРИДИЧЕСКАЯ ИНФОРМАЦИЯ:\n\nВы подтвердили, что вам есть 18 лет и принимаете на себя всю ответственность за использование этого контента.\n\nРазработчики не несут ответственности за возможное влияние на психическое здоровье, моральное состояние или мировоззрение.\n\nИгра является вымышленной и не призывает к реальным действиям. Любые совпадения с реальными людьми или событиями случайны.");
+        });
+        
+        // Мини-игра активного заработка
+        minigameBtn.addEventListener('mousedown', startMinigame);
+        minigameBtn.addEventListener('mouseup', endMinigame);
+        minigameBtn.addEventListener('mouseleave', endMinigame);
+        minigameBtn.addEventListener('touchstart', startMinigame);
+        minigameBtn.addEventListener('touchend', endMinigame);
+        
+        function startMinigame() {
+            minigameActive = true;
+            minigameProgress = 0;
+            minigameInterval = setInterval(() => {
+                if (minigameActive && minigameProgress < 100) {
+                    minigameProgress += 2;
+                    minigameProgressBar.style.width = minigameProgress + '%';
+                    minigamePercent.textContent = minigameProgress + '%';
+                    
+                    // Заработок во время мини-игры
+                    const earnings = Math.floor(1 * minigameBonus);
+                    money += earnings;
+                    minigameEarned += earnings;
+                    minigameEarnedElement.textContent = minigameEarned;
+                    
+                    updateUI();
+                }
+            }, 100);
+        }
+        
+        function endMinigame() {
+            if (minigameActive) {
+                minigameActive = false;
+                clearInterval(minigameInterval);
+                
+                // Дополнительная награда за мини-игру
+                const bonusEarnings = Math.floor(minigameProgress / 10) * 15 * minigameBonus;
+                money += bonusEarnings;
+                minigameEarned += bonusEarnings;
+                
+                showNotification(`Вы привлекли зрителей и заработали $${minigameEarned}!`);
+                
+                // Сброс прогресса
+                setTimeout(() => {
+                    minigameProgress = 0;
+                    minigameProgressBar.style.width = '0%';
+                    minigamePercent.textContent = '0%';
+                    minigameEarned = 0;
+                    minigameEarnedElement.textContent = '0';
+                }, 1000);
+            }
+        }
+        
+        // Улучшение VR-технологий
+        vrUpgradeBtn.addEventListener('click', upgradeVR);
+        
+        function upgradeVR() {
+            if (money >= 5000) {
+                money -= 5000;
+                vrLevel++;
+                vrIncomeBonus += 5;
+                vrViewers += 50;
+                
+                showNotification(`Вы улучшили VR-студию до уровня ${vrLevel}! Доход увеличен на 5%.`);
+                
+                // Обновление UI
+                vrLevelElement.textContent = vrLevel;
+                vrIncomeElement.textContent = `+${vrIncomeBonus}%`;
+                vrViewersElement.textContent = vrViewers;
+                
+                updateUI();
+            } else {
+                showNotification("Недостаточно денег для улучшения VR-студии!");
+            }
+        }
+        
+        // Инициализация игры
+        function initGame() {
+            if (!ageVerified) return;
+            
+            // Инициализация улучшений
+            upgrades = [
+                { id: 1, name: "Лучшая камера", description: "Увеличивает доход модели на 20%", price: 200, effect: 0.2, purchased: false, icon: "fa-camera" },
+                { id: 2, name: "Профессиональный свет", description: "Увеличивает доход модели на 30%", price: 500, effect: 0.3, purchased: false, icon: "fa-lightbulb" },
+                { id: 3, name: "Звуковая карта", description: "Увеличивает доход модели на 25%", price: 800, effect: 0.25, purchased: false, icon: "fa-volume-up" },
+                { id: 4, name: "Рекламная кампания", description: "Увеличивает доход всех моделей на 15%", price: 1500, effect: 0.15, purchased: false, global: true, icon: "fa-bullhorn" },
+                { id: 5, name: "Стилист", description: "Увеличивает доход модели на 35%", price: 1200, effect: 0.35, purchased: false, icon: "fa-cut" },
+                { id: 6, name: "Фитнес-тренер", description: "Увеличивает настроение моделей на 10%", price: 1800, effect: 0.1, purchased: false, mood: true, icon: "fa-dumbbell" }
+            ];
+            
+            // Инициализация товаров магазина
+            shopItems = [
+                { id: 1, name: "Базовая студия", description: "Позволяет нанять дополнительную модель", price: 300, effect: "addGirlSlot", icon: "fa-home" },
+                { id: 2, name: "VIP комната", description: "Увеличивает репутацию на 10%", price: 500, effect: "addReputation", icon: "fa-crown" },
+                { id: 3, name: "Серверное оборудование", description: "Увеличивает доход на 5%", price: 1000, effect: "boostIncome", icon: "fa-server" },
+                { id: 4, name: "Мерчендайз", description: "Увеличивает доход на 7%", price: 1500, effect: "boostIncome", icon: "fa-tshirt" },
+                { id: 5, name: "Система безопасности", description: "Уменьшает юридические риски на 15%", price: 2000, effect: "reduceRisk", icon: "fa-shield-alt" }
+            ];
+            
+            // Инициализация улучшений комнат
+            roomUpgrades = [
+                { id: 1, name: "Основная комната", level: 1, maxLevel: 10, price: 300, incomeMultiplier: 1.2, description: "Увеличивает доход от всех моделей", icon: "fa-home" },
+                { id: 2, name: "VIP комната", level: 0, maxLevel: 5, price: 1000, incomeMultiplier: 2, description: "Приносит дополнительный доход от премиум-зрителей", icon: "fa-crown" },
+                { id: 3, name: "Тематическая комната", level: 0, maxLevel: 8, price: 800, incomeMultiplier: 1.5, description: "Привлекает больше зрителей", icon: "fa-paint-brush" },
+                { id: 4, name: "Роскошная комната", level: 0, maxLevel: 3, price: 2000, incomeMultiplier: 2.5, description: "Значительно увеличивает доход и репутацию", icon: "fa-gem" }
+            ];
+            
+            // Инициализация источников дохода
+            incomeSources = [
+                { id: 1, name: "Чаевые", unlocked: true, baseIncome: 10, description: "Основной источник дохода от зрителей", icon: "fa-money-bill-wave" },
+                { id: 2, name: "Приватные шоу", unlocked: false, unlockCost: 1000, baseIncome: 40, description: "Доход от приватных трансляций", icon: "fa-lock" },
+                { id: 3, name: "Продажа контента", unlocked: false, unlockCost: 2500, baseIncome: 30, description: "Продажа фото и видео материалов", icon: "fa-photo-video" },
+                { id: 4, name: "Партнерская программа", unlocked: false, unlockCost: 5000, baseIncome: 60, description: "Доход от привлечения новых моделей", icon: "fa-handshake" },
+                { id: 5, name: "Премиум-подписка", unlocked: false, unlockCost: 8000, baseIncome: 100, description: "Регулярный доход от подписчиков", icon: "fa-star" }
+            ];
+            
+            // Инициализация платформ
+            platforms = [
+                { id: 1, name: "LocalStream", unlocked: true, viewers: 100, income: 1.0, description: "Локальная платформа для начинающих", icon: "fa-desktop" },
+                { id: 2, name: "GlobalCam", unlocked: false, unlockCost: 2000, viewers: 500, income: 1.5, description: "Международная платформа с большой аудиторией", icon: "fa-globe" },
+                { id: 3, name: "EliteShow", unlocked: false, unlockCost: 5000, viewers: 300, income: 2.0, description: "Премиум-платформа для эксклюзивного контента", icon: "fa-gem" },
+                { id: 4, name: "VRHub", unlocked: false, unlockCost: 10000, viewers: 200, income: 3.0, description: "Платформа для VR-трансляций", icon: "fa-vr-cardboard" }
+            ];
+            
+            // Инициализация конкурентов
+            competitions = [
+                { id: 1, name: "StarModels", level: 1, progress: 30 },
+                { id: 2, name: "GlamourStudio", level: 2, progress: 60 },
+                { id: 3, name: "EliteCam", level: 3, progress: 80 },
+                { id: 4, name: "DreamGirls", level: 4, progress: 90 }
+            ];
+            
+            // Инициализация юридических вопросов
+            legalItems = [
+                { id: 1, name: "Контракты моделей", level: 1, riskReduction: 5, price: 1000, description: "Юридически правильные контракты защищают от судебных исков", icon: "fa-file-contract" },
+                { id: 2, name: "Налоговая отчетность", level: 0, riskReduction: 10, price: 2000, description: "Своевременная уплата налогов снижает внимание проверяющих органов", icon: "fa-receipt" },
+                { id: 3, name: "Лицензии на деятельность", level: 0, riskReduction: 15, price: 5000, description: "Официальные лицензии позволяют работать легально", icon: "fa-certificate" },
+                { id: 4, name: "Защита данных", level: 0, riskReduction: 20, price: 8000, description: "Соблюдение GDPR и других законов о защите данных", icon: "fa-database" }
+            ];
+            
+            // Добавляем начальные сообщения в чат
+            addChatMessage("Модератор", "Добро пожаловать в чат! Общайтесь культурно.");
+            addChatMessage("Зритель_123", "Привет всем! Какая модель сейчас онлайн?");
+            
+            // Обновление интерфейса
+            updateUI();
+            
+            // Запуск игрового цикла
+            setInterval(gameLoop, 1000);
+            setInterval(chatLoop, 3000);
+            setInterval(donationLoop, 10000);
+            setInterval(updateMiniGameBonus, 30000);
+        }
+        
+        // Игровой цикл
+        function gameLoop() {
+            // Расчет дохода
+            calculateIncome();
+            
+            // Добавление денег
+            money += incomePerMinute / 60;
+            
+            // Обновление интерфейса
+            updateUI();
+        }
+        
+        // Цикл чата
+        function chatLoop() {
+            if (girls.length > 0 && Math.random() < 0.7) {
+                const randomViewer = viewerNames[Math.floor(Math.random() * viewerNames.length)];
+                const randomPhrase = chatPhrases[Math.floor(Math.random() * chatPhrases.length)];
+                addChatMessage(randomViewer, randomPhrase);
+                
+                // Обновление количества онлайн-зрителей
+                onlineViewers = 50 + girls.length * 15 + Math.floor(Math.random() * 50);
+                onlineCountElement.textContent = onlineViewers;
+            }
+        }
+        
+        // Цикл донатов
+        function donationLoop() {
+            if (girls.length > 0 && Math.random() < 0.4) {
+                const randomViewer = viewerNames[Math.floor(Math.random() * viewerNames.length)];
+                const randomDonationPhrase = donationPhrases[Math.floor(Math.random() * donationPhrases.length)];
+                const randomGirl = girls[Math.floor(Math.random() * girls.length)];
+                const donationAmount = 5 + Math.floor(Math.random() * 45) * minigameBonus;
+                
+                // Добавляем сообщение о донате
+                addChatMessage(randomViewer, `${randomDonationPhrase} ${randomGirl.name} $${donationAmount}`, true);
+                
+                // Добавляем деньги
+                money += donationAmount;
+                
+                // Показываем анимацию доната
+                showDonationAnimation(randomGirl.name, donationAmount);
+                
+                // Увеличиваем настроение модели
+                randomGirl.mood = Math.min(100, randomGirl.mood + 5);
+            }
+        }
+        
+        // Обновление бонуса мини-игры
+        function updateMiniGameBonus() {
+            minigameBonus = 1 + (agencyLevel * 0.1) + (vrLevel * 0.05);
+            minigameBonusElement.textContent = `x${minigameBonus.toFixed(1)}`;
+        }
+        
+        // Добавление сообщения в чат
+        function addChatMessage(sender, message, isDonation = false) {
+            const now = new Date();
+            const timestamp = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+            
+            const messageElement = document.createElement('div');
+            messageElement.className = 'chat-message';
+            if (isDonation) {
+                messageElement.classList.add('donation');
+            }
+            
+            // Случайный выбор VIP статуса
+            const isVip = Math.random() < 0.2;
+            
+            messageElement.innerHTML = `
+                <span class="chat-sender ${isVip ? 'vip' : ''}">${sender}${isVip ? ' <i class="fas fa-crown"></i>' : ''}:</span> 
+                <span class="chat-text">${message}</span>
+                <span class="chat-timestamp">${timestamp}</span>
+            `;
+            
+            chatMessagesContainer.appendChild(messageElement);
+            chatMessagesContainer.scrollTop = chatMessagesContainer.scrollHeight;
+            
+            // Ограничиваем количество сообщений в чате
+            if (chatMessagesContainer.children.length > 50) {
+                chatMessagesContainer.removeChild(chatMessagesContainer.children[0]);
+            }
+        }
+        
+        // Показать анимацию доната
+        function showDonationAnimation(girlName, amount) {
+            const girlCards = document.querySelectorAll('.girl-card');
+            let targetCard = null;
+            
+            girlCards.forEach(card => {
+                if (card.querySelector('.girl-name').textContent === girlName) {
+                    targetCard = card;
+                }
+            });
+            
+            if (targetCard) {
+                const donationElement = document.createElement('div');
+                donationElement.className = 'donation-notification';
+                donationElement.innerHTML = `<i class="fas fa-gift"></i> +$${amount}`;
+                donationElement.style.left = `${targetCard.offsetLeft + targetCard.offsetWidth/2 - 50}px`;
+                donationElement.style.top = `${targetCard.offsetTop}px`;
+                
+                document.getElementById('models-content').appendChild(donationElement);
+                
+                // Удаляем анимацию после завершения
+                setTimeout(() => {
+                    document.getElementById('models-content').removeChild(donationElement);
+                }, 3000);
+            }
+        }
+        
+        // Расчет дохода
+        function calculateIncome() {
+            incomePerMinute = 0;
+            totalViewers = 0;
+            
+            girls.forEach(girl => {
+                let girlIncome = girl.baseIncome;
+                
+                // Применение улучшений
+                upgrades.forEach(upgrade => {
+                    if (upgrade.purchased && (!upgrade.global || upgrade.global)) {
+                        if (upgrade.mood) {
+                            girl.mood = Math.min(100, girl.mood + upgrade.effect * 100);
+                        } else {
+                            girlIncome *= (1 + upgrade.effect);
+                        }
+                    }
+                });
+                
+                // Применение улучшений комнат
+                roomUpgrades.forEach(room => {
+                    if (room.level > 0) {
+                        girlIncome *= (1 + (room.incomeMultiplier - 1) * room.level / room.maxLevel);
+                    }
+                });
+                
+                // Применение источников дохода
+                incomeSources.forEach(source => {
+                    if (source.unlocked) {
+                        girlIncome += source.baseIncome;
+                    }
+                });
+                
+                // Учет настроения модели
+                girlIncome *= (girl.mood / 100);
+                
+                // Бонус от VR-технологий
+                girlIncome *= (1 + vrIncomeBonus / 100);
+                
+                incomePerMinute += girlIncome;
+                totalViewers += girl.level * 15 + vrViewers;
+            });
+            
+            // Добавляем зрителей от платформ
+            platforms.forEach(platform => {
+                if (platform.unlocked) {
+                    totalViewers += platform.viewers;
+                    incomePerMinute += platform.income * girls.length;
+                }
+            });
+        }
+        
+        // Наем модели
+        function hireGirl() {
+            if (money >= 200) {
+                money -= 200;
+                
+                const randomName = girlNames[Math.floor(Math.random() * girlNames.length)];
+                const randomStory = girlStories[Math.floor(Math.random() * girlStories.length)];
+                
+                const avatars = ["👩", "👩‍🦰", "👩‍🦱", "👩‍🦳", "👩‍🦲"];
+                const randomAvatar = avatars[Math.floor(Math.random() * avatars.length)];
+                
+                const newGirl = {
+                    id: girls.length + 1,
+                    name: randomName,
+                    baseIncome: 25 + Math.floor(Math.random() * 35),
+                    level: 1,
+                    avatar: randomAvatar,
+                    mood: 80 + Math.floor(Math.random() * 20),
+                    story: randomStory,
+                    skills: {
+                        communication: 50 + Math.floor(Math.random() * 50),
+                        creativity: 50 + Math.floor(Math.random() * 50),
+                        appearance: 50 + Math.floor(Math.random() * 50)
+                    }
+                };
+                
+                girls.push(newGirl);
+                showNotification(`Вы наняли новую модель: ${randomName}`);
+                
+                // Добавляем сообщение в чат о новой модели
+                addChatMessage("Модератор", `К нам присоединилась новая модель - ${randomName}! Поприветствуем ее!`);
+                
+                // Проверяем достижения
+                checkAchievements();
+                
+                updateUI();
+            } else {
+                showNotification("Недостаточно денег для найма модели!");
+            }
+        }
+        
+        // Покупка улучшения
+        function buyUpgrade(upgradeId) {
+            const upgrade = upgrades.find(u => u.id === upgradeId);
+            
+            if (upgrade && !upgrade.purchased && money >= upgrade.price) {
+                money -= upgrade.price;
+                upgrade.purchased = true;
+                showNotification(`Вы приобрели улучшение: ${upgrade.name}`);
+                updateUI();
+            } else if (money < upgrade.price) {
+                showNotification("Недостаточно денег для покупки улучшения!");
+            }
+        }
+        
+        // Улучшение комнаты
+        function upgradeRoom(roomId) {
+            const room = roomUpgrades.find(r => r.id === roomId);
+            
+            if (room && room.level < room.maxLevel && money >= room.price * room.level) {
+                money -= room.price * room.level;
+                room.level++;
+                showNotification(`Вы улучшили ${room.name} до уровня ${room.level}!`);
+                updateUI();
+            } else if (money < room.price * room.level) {
+                showNotification("Недостаточно денег для улучшения комнаты!");
+            }
+        }
+        
+        // Разблокировка источника дохода
+        function unlockIncomeSource(sourceId) {
+            const source = incomeSources.find(s => s.id === sourceId);
+            
+            if (source && !source.unlocked && money >= source.unlockCost) {
+                money -= source.unlockCost;
+                source.unlocked = true;
+                showNotification(`Вы разблокировали новый источник дохода: ${source.name}`);
+                updateUI();
+            } else if (money < source.unlockCost) {
+                showNotification("Недостаточно денег для разблокировки источника дохода!");
+            }
+        }
+        
+        // Разблокировка платформы
+        function unlockPlatform(platformId) {
+            const platform = platforms.find(p => p.id === platformId);
+            
+            if (platform && !platform.unlocked && money >= platform.unlockCost) {
+                money -= platform.unlockCost;
+                platform.unlocked = true;
+                showNotification(`Вы вышли на новую платформу: ${platform.name}`);
+                updateUI();
+            } else if (money < platform.unlockCost) {
+                showNotification("Недостаточно денег для выхода на эту платформу!");
+            }
+        }
+        
+        // Улучшение юридической защиты
+        function upgradeLegal(legalId) {
+            const legal = legalItems.find(l => l.id === legalId);
+            
+            if (legal && money >= legal.price * (legal.level + 1)) {
+                money -= legal.price * (legal.level + 1);
+                legal.level++;
+                legalRisk = Math.max(0, legalRisk - legal.riskReduction);
+                showNotification(`Вы улучшили ${legal.name} до уровня ${legal.level}`);
+                updateUI();
+            } else if (money < legal.price * (legal.level + 1)) {
+                showNotification("Недостаточно денег для улучшения юридической защиты!");
+            }
+        }
+        
+        // Покупка товара в магазине
+        function buyShopItem(itemId) {
+            const item = shopItems.find(i => i.id === itemId);
+            
+            if (item && money >= item.price) {
+                money -= item.price;
+                
+                // Применение эффекта товара
+                switch(item.effect) {
+                    case "addGirlSlot":
+                        showNotification("Вы приобрели дополнительную студию! Теперь можете нанять больше моделей.");
+                        break;
+                    case "addReputation":
+                        reputation += 10;
+                        showNotification("Ваша репутация увеличилась на 10%!");
+                        break;
+                    case "boostIncome":
+                        incomePerMinute *= 1.05;
+                        showNotification("Ваш доход увеличен на 5%!");
+                        break;
+                    case "reduceRisk":
+                        legalRisk = Math.max(0, legalRisk - 15);
+                        showNotification("Юридические риски уменьшены на 15%!");
+                        break;
+                }
+                
+                updateUI();
+            } else if (money < item.price) {
+                showNotification("Недостаточно денег для покупки товара!");
+            }
+        }
+        
+        // Проверка достижений
+        function checkAchievements() {
+            if (girls.length === 1) {
+                showAchievement("Первая модель", "Вы наняли свою первую модель!");
+            }
+            
+            if (girls.length === 5) {
+                showAchievement("Команда мечты", "У вас уже 5 моделей в агентстве!");
+            }
+            
+            if (money > 1000) {
+                showAchievement("Тысячник", "Вы заработали свой первый $1000!");
+            }
+            
+            if (incomePerMinute > 100) {
+                showAchievement("Пассивный доход", "Ваш доход превысил $100 в минуту!");
+            }
+        }
+        
+        // Показать уведомление
+        function showNotification(text) {
+            notificationText.textContent = text;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Показать достижение
+        function showAchievement(title, text) {
+            achievementText.textContent = `${title}: ${text}`;
+            achievementNotification.classList.add('show');
+            
+            setTimeout(() => {
+                achievementNotification.classList.remove('show');
+            }, 5000);
+        }
+        
+        // Обновление интерфейса
+        function updateUI() {
+            // Обновление статистики
+            moneyElement.textContent = `$${Math.floor(money)}`;
+            girlsCountElement.textContent = girls.length;
+            incomeElement.textContent = `$${Math.floor(incomePerMinute)}/мин`;
+            reputationElement.textContent = `${Math.min(reputation, 100)}%`;
+            viewersElement.textContent = totalViewers;
+            agencyLevelElement.textContent = agencyLevel;
+            agencyRankElement.textContent = `#${agencyRank}`;
+            legalRiskElement.textContent = `${legalRisk}%`;
+            
+            // Обновление списка моделей
+            girlsGrid.innerHTML = '';
+            girls.forEach(girl => {
+                const girlCard = document.createElement('div');
+                girlCard.className = 'girl-card';
+                girlCard.innerHTML = `
+                    <div class="girl-avatar">${girl.avatar}</div>
+                    <div class="girl-name">${girl.name}</div>
+                    <div class="girl-story">${girl.story}</div>
+                    <div class="girl-stats">
+                        <div class="girl-stat">Уровень: ${girl.level}</div>
+                        <div class="girl-stat">Доход: $${Math.floor(girl.baseIncome)}/мин</div>
+                        <div class="girl-stat">Общение: ${girl.skills.communication}%</div>
+                        <div class="girl-stat">Креатив: ${girl.skills.creativity}%</div>
+                    </div>
+                    <div class="girl-mood"><div class="mood-level" style="width: ${girl.mood}%"></div></div>
+                    <div class="girl-stats">
+                        <div class="girl-stat">Настроение: ${girl.mood}%</div>
+                        <div class="girl-stat">Внешность: ${girl.skills.appearance}%</div>
+                    </div>
+                    <button class="btn" onclick="upgradeGirl(${girl.id})"><i class="fas fa-level-up-alt"></i> Улучшить ($${girl.level * 100})</button>
+                `;
+                girlsGrid.appendChild(girlCard);
+            });
+            
+            // Обновление кнопки найма
+            hireGirlBtn.disabled = money < 200;
+            hireGirlBtn.innerHTML = `<i class="fas fa-plus"></i> Нанять модель ($${200})`;
+            
+            // Обновление списка улучшений
+            upgradesList.innerHTML = '';
+            upgrades.forEach(upgrade => {
+                const upgradeItem = document.createElement('div');
+                upgradeItem.className = 'upgrade-item';
+                
+                if (upgrade.purchased) {
+                    upgradeItem.innerHTML = `
+                        <div class="upgrade-info">
+                            <div class="upgrade-name"><i class="fas ${upgrade.icon}"></i> ${upgrade.name} ✓</div>
+                            <div class="upgrade-description">${upgrade.description}</div>
+                        </div>
+                        <div class="upgrade-price">Куплено</div>
+                    `;
+                } else {
+                    upgradeItem.innerHTML = `
+                        <div class="upgrade-info">
+                            <div class="upgrade-name"><i class="fas ${upgrade.icon}"></i> ${upgrade.name}</div>
+                            <div class="upgrade-description">${upgrade.description}</div>
+                        </div>
+                        <div class="upgrade-price">$${upgrade.price}</div>
+                        <button class="btn" onclick="buyUpgrade(${upgrade.id})"><i class="fas fa-shopping-cart"></i> Купить</button>
+                    `;
+                }
+                
+                upgradesList.appendChild(upgradeItem);
+            });
+            
+            // Обновление улучшений комнат
+            roomUpgradesContainer.innerHTML = '';
+            roomUpgrades.forEach(room => {
+                const roomElement = document.createElement('div');
+                roomElement.className = 'room-upgrade';
+                roomElement.innerHTML = `
+                    <div class="room-upgrade-name"><i class="fas ${room.icon}"></i> ${room.name}</div>
+                    <div class="room-upgrade-level">Уровень: ${room.level}/${room.maxLevel}</div>
+                    <div class="room-upgrade-description">${room.description}</div>
+                    <div class="room-upgrade-price">Стоимость: $${room.price * room.level}</div>
+                    <button class="btn" onclick="upgradeRoom(${room.id})" ${room.level >= room.maxLevel ? 'disabled' : ''}>
+                        ${room.level >= room.maxLevel ? '<i class="fas fa-check"></i> Макс. уровень' : '<i class="fas fa-level-up-alt"></i> Улучшить'}
+                    </button>
+                `;
+                roomUpgradesContainer.appendChild(roomElement);
+            });
+            
+            // Обновление источников дохода
+            incomeTypesContainer.innerHTML = '';
+            incomeSources.forEach(source => {
+                const sourceElement = document.createElement('div');
+                sourceElement.className = 'income-type';
+                
+                if (source.unlocked) {
+                    sourceElement.innerHTML = `
+                        <div class="income-type-name"><i class="fas ${source.icon}"></i> ${source.name} ✓</div>
+                        <div class="income-type-description">${source.description}</div>
+                        <div class="income-type-income">Доход: $${source.baseIncome}/мин</div>
+                    `;
+                } else {
+                    sourceElement.innerHTML = `
+                        <div class="income-type-name"><i class="fas ${source.icon}"></i> ${source.name}</div>
+                        <div class="income-type-description">${source.description}</div>
+                        <div class="income-type-price">Разблокировать: $${source.unlockCost}</div>
+                        <button class="btn" onclick="unlockIncomeSource(${source.id})"><i class="fas fa-unlock"></i> Разблокировать</button>
+                    `;
+                }
+                
+                incomeTypesContainer.appendChild(sourceElement);
+            });
+            
+            // Обновление платформ
+            platformsGrid.innerHTML = '';
+            platforms.forEach(platform => {
+                const platformElement = document.createElement('div');
+                platformElement.className = 'platform-item';
+                
+                if (platform.unlocked) {
+                    platformElement.innerHTML = `
+                        <div class="platform-image"><i class="fas ${platform.icon}"></i></div>
+                        <div class="platform-name">${platform.name} ✓</div>
+                        <div class="platform-stats">
+                            <div class="platform-stat">Зрители: ${platform.viewers}</div>
+                            <div class="platform-stat">Доход: x${platform.income}</div>
+                        </div>
+                        <div class="platform-description">${platform.description}</div>
+                    `;
+                } else {
+                    platformElement.innerHTML = `
+                        <div class="platform-image"><i class="fas ${platform.icon}"></i></div>
+                        <div class="platform-name">${platform.name}</div>
+                        <div class="platform-stats">
+                            <div class="platform-stat">Зрители: ${platform.viewers}</div>
+                            <div class="platform-stat">Доход: x${platform.income}</div>
+                        </div>
+                        <div class="platform-description">${platform.description}</div>
+                        <div class="platform-price">Разблокировать: $${platform.unlockCost}</div>
+                        <button class="btn" onclick="unlockPlatform(${platform.id})"><i class="fas fa-globe"></i> Выйти на платформу</button>
+                    `;
+                }
+                
+                platformsGrid.appendChild(platformElement);
+            });
+            
+            // Обновление конкурентов
+            competitionList.innerHTML = '';
+            competitions.forEach(competition => {
+                const competitionElement = document.createElement('div');
+                competitionElement.className = 'competition-item';
+                competitionElement.innerHTML = `
+                    <div class="competition-name"><i class="fas fa-store"></i> ${competition.name}</div>
+                    <div class="competition-level">Уровень: ${competition.level}</div>
+                    <div class="competition-progress">
+                        <div class="competition-progress-bar" style="width: ${competition.progress}%"></div>
+                    </div>
+                    <div class="competition-description">Прогресс: ${competition.progress}%</div>
+                `;
+                competitionList.appendChild(competitionElement);
+            });
+            
+            // Обновление юридических вопросов
+            legalList.innerHTML = '';
+            legalItems.forEach(legal => {
+                const legalElement = document.createElement('div');
+                legalElement.className = 'legal-item';
+                legalElement.innerHTML = `
+                    <div class="legal-name"><i class="fas ${legal.icon}"></i> ${legal.name}</div>
+                    <div class="legal-level">Уровень: ${legal.level}</div>
+                    <div class="legal-description">${legal.description}</div>
+                    <div class="legal-status">
+                        <span>Снижение риска: ${legal.riskReduction}%</span>
+                        <button class="btn" onclick="upgradeLegal(${legal.id})"><i class="fas fa-level-up-alt"></i> Улучшить ($${legal.price * (legal.level + 1)})</button>
+                    </div>
+                `;
+                legalList.appendChild(legalElement);
+            });
+            
+            // Обновление магазина
+            shopItemsContainer.innerHTML = '';
+            shopItems.forEach(item => {
+                const shopItem = document.createElement('div');
+                shopItem.className = 'shop-item';
+                shopItem.innerHTML = `
+                    <div class="shop-item-name"><i class="fas ${item.icon}"></i> ${item.name}</div>
+                    <div class="shop-item-image"><i class="fas ${item.icon}"></i></div>
+                    <div class="shop-item-description">${item.description}</div>
+                    <div class="shop-item-price">$${item.price}</div>
+                    <button class="btn" onclick="buyShopItem(${item.id})"><i class="fas fa-cart-plus"></i> Купить</button>
+                `;
+                shopItemsContainer.appendChild(shopItem);
+            });
+        }
+        
+        // Улучшение модели
+        function upgradeGirl(girlId) {
+            const girl = girls.find(g => g.id === girlId);
+            
+            if (girl && money >= girl.level * 100) {
+                money -= girl.level * 100;
+                girl.level++;
+                girl.baseIncome = Math.floor(girl.baseIncome * 1.25);
+                
+                // Улучшаем навыки модели
+                girl.skills.communication = Math.min(100, girl.skills.communication + 5);
+                girl.skills.creativity = Math.min(100, girl.skills.creativity + 5);
+                girl.skills.appearance = Math.min(100, girl.skills.appearance + 5);
+                
+                showNotification(`Вы улучшили ${girl.name} до уровня ${girl.level}!`);
+                updateUI();
+            } else if (money < girl.level * 100) {
+                showNotification("Недостаточно денег для улучшения модели!");
+            }
+        }
+        
+        // Переключение вкладок
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Убрать активный класс со всех вкладок и контента
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+                
+                // Добавить активный класс к выбранной вкладке
+                tab.classList.add('active');
+                
+                // Показать соответствующий контент
+                const tabName = tab.getAttribute('data-tab');
+                document.getElementById(`${tabName}-content`).classList.add('active');
+            });
+        });
+        
+        // Назначение обработчиков событий
+        hireGirlBtn.addEventListener('click', hireGirl);
+        
+        // Глобальные функции для вызова из HTML
+        window.upgradeGirl = upgradeGirl;
+        window.buyUpgrade = buyUpgrade;
+        window.upgradeRoom = upgradeRoom;
+        window.unlockIncomeSource = unlockIncomeSource;
+        window.unlockPlatform = unlockPlatform;
+        window.upgradeLegal = upgradeLegal;
+        window.buyShopItem = buyShopItem;
+    </script>
+</body>
+</html>
